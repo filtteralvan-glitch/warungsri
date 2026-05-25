@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Stok | Warung Kasir</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-boxes"></i>
+                <h1>Manajemen Stok Barang</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-cash-register"></i> Kasir</a>
+                <a href="stock.html" class="nav-link active"><i class="fas fa-boxes"></i> Manajemen Stok</a>
+            </div>
+        </header>
+
+        <div class="stock-management card">
+            <div class="section-header">
+                <i class="fas fa-database"></i>
+                <h2>Semua Produk</h2>
+                <button id="open-add-product-btn" class="btn-primary" style="width: auto; padding: 8px 20px;"><i class="fas fa-plus"></i> Tambah Produk</button>
+            </div>
+
+            <!-- Pencarian produk -->
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-stock" class="input-search" placeholder="Cari produk...">
+            </div>
+
+            <!-- Tabel stok -->
+            <div class="table-wrapper">
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Produk</th>
+                            <th>Harga (Rp)</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stock-table-body">
+                        <tr><td colspan="5" style="text-align:center;">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Produk -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-modal">&times;</span>
+            <h3 id="modal-title">Tambah Produk Baru</h3>
+            <input type="hidden" id="edit-id" value="">
+            <div class="form-group">
+                <label>Nama Produk</label>
+                <input type="text" id="product-name" class="input-modern" placeholder="Contoh: Indomie Goreng">
+            </div>
+            <div class="form-group">
+                <label>Harga (Rp)</label>
+                <input type="number" id="product-price" class="input-modern" placeholder="3500">
+            </div>
+            <div class="form-group">
+                <label>Stok Awal</label>
+                <input type="number" id="product-stock" class="input-modern" placeholder="0">
+            </div>
+            <div class="modal-buttons">
+                <button id="save-product-btn" class="btn-primary">Simpan</button>
+                <button id="cancel-modal-btn" class="btn-secondary">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk tambah/kurang stok -->
+    <div id="stock-modal" class="modal">
+        <div class="modal-content card" style="max-width: 400px;">
+            <span class="close-stock-modal">&times;</span>
+            <h3>Atur Stok</h3>
+            <p id="stock-product-name"></p>
+            <input type="hidden" id="stock-product-id">
+            <div class="form-group">
+                <label>Jumlah perubahan</label>
+                <input type="number" id="stock-change-qty" class="input-modern" value="1" min="1">
+            </div>
+            <div class="modal-buttons">
+                <button id="increase-stock-btn" class="btn-primary"><i class="fas fa-plus-circle"></i> Tambah Stok</button>
+                <button id="decrease-stock-btn" class="btn-secondary" style="background:#b91c2e;"><i class="fas fa-minus-circle"></i> Kurangi Stok</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="stock.js"></script>
+</body>
+</html>
